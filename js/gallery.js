@@ -88,7 +88,6 @@ function renderHTML(arr) {
 }
 renderHTML(images);
 
-
 // Add click event on list item
 gallery.addEventListener('click', clickOnImage)
 
@@ -100,13 +99,6 @@ function clickOnImage(e) {
   if (!clickedImage) return;
   // if (e.target.nodeName !== 'IMG') return;
   const clickedImageAttr = clickedImage.dataset.source;
-
-  const onEscapePress = (e) => {
-    if (e.key === "Escape") {
-      instance.close()
-    }
-  }
-
   const instance = basicLightbox
   .create(
   `<div class="modal">
@@ -122,8 +114,15 @@ function clickOnImage(e) {
         document.body.style.overflow = '';
         document.removeEventListener('keydown', onEscapePress)
       }
-     })
+    })
+  
   instance.show();
+
+  function onEscapePress(e) {
+  if (e.key === "Escape") {
+    instance.close()
+  }
+}
 }
 
 
